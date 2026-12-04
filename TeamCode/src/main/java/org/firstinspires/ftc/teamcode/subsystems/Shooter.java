@@ -111,21 +111,13 @@ public class Shooter extends SubsystemBase {
                 && Math.abs(getTargetVelocity() - getCurrentVelocity()) < tolerance;
     }
 
-    public void setVelocityRED(Pose robotPose, Velocity robotVelocity){
+    public void setVelocityLUT(Pose robotPose, Velocity robotVelocity){
         if (robotPose.y() > 72){
             setVelocityForHive(RobotConstants.RED_GOAL_LEFT, robotPose, robotVelocity);
         } else {
             setVelocityForHive(RobotConstants.RED_GOAL_RIGHT, robotPose, robotVelocity);
         }
     }
-    public void setVelocityBLUE(Pose robotPose, Velocity robotVelocity){
-        if (robotPose.y() < 72){
-            setVelocityForHive(RobotConstants.BLUE_GOAL_LEFT, robotPose, robotVelocity);
-        } else {
-            setVelocityForHive(RobotConstants.BLUE_GOAL_RIGHT, robotPose, robotVelocity);
-        }
-    }
-
     private void setVelocityForHive(Pose goal, Pose robotPose, Velocity robotVelocity){
         currentDistance = goal.distance(robotPose);
 
@@ -167,7 +159,7 @@ public class Shooter extends SubsystemBase {
     public double getCurrentBottom(){
         return bottom.getCurrent(CurrentUnit.AMPS);
     }
-    public double getCurrentDistanceRedShooter(Pose robotPose){
+    public double getCurrentDistanceToHive(Pose robotPose){
 
         if (robotPose.y() > 72){
             Pose goalRight = RobotConstants.RED_GOAL_RIGHT;
@@ -178,17 +170,7 @@ public class Shooter extends SubsystemBase {
 
         return currentDistance;
     }
-    public double getCurrentDistanceBlueShooter(Pose robotPose){
 
-        if (robotPose.y() > 72){
-            Pose goalRight = RobotConstants.BLUE_GOAL_RIGHT;
-            currentDistance = goalRight.distance(robotPose);
-        } else {
-            Pose goalRight = RobotConstants.BLUE_GOAL_LEFT;
-            currentDistance = goalRight.distance(robotPose);        }
-
-        return currentDistance;
-    }
 
 
 }

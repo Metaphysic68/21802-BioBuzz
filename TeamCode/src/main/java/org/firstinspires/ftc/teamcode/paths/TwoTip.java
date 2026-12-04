@@ -4,7 +4,6 @@ package org.firstinspires.ftc.teamcode.paths;
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
-import static com.pedropathing.api.Paths.*;
 
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
@@ -21,7 +20,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Stopper;
 import org.firstinspires.ftc.teamcode.utils.PoseStorage;
 
 
-public class TwoTipRED extends SequentialCommandGroup {
+public class TwoTip extends SequentialCommandGroup {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(52.6736, 7.0458, 90);
@@ -118,7 +117,7 @@ public class TwoTipRED extends SequentialCommandGroup {
     public Path push() {
         return Paths.line(pushStart, push).linear(pushStart, push);
     }
-    public TwoTipRED(Follower f, Intake i, Stopper s, Flower fl) {
+    public TwoTip(Follower f, Intake i, Stopper s, Flower fl) {
         addCommands(
                 new FollowPathCommand(f,shoot1()),
                 new WaitCommand(1500),

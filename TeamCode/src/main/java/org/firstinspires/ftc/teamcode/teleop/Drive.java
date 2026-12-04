@@ -31,15 +31,12 @@ public class Drive extends CommandOpMode {
 
         bot = new Robot(hardwareMap, telem, driver, operator);
 
-        Robot.isRedAlliance = PoseStorage.isRedAlliance;
-
         Pose startPose;
         if (PoseStorage.hasPose()) {
-            // Pose handed off from auto (or a previous teleop run if this one was restarted)
             startPose = PoseStorage.currentPose;
             telem.addData("Start pose", "FROM AUTO %s", startPose);
         } else {
-            startPose = Robot.isRedAlliance ? new Pose(52.6736,7.0458, Math.toRadians(90)) : new Pose(141.5-52.67364199577121,141.5-7.045788406232082,Math.toRadians(270));
+            startPose = new Pose(52.6736,7.0458, Math.toRadians(90));
             telem.addData("Start pose", "DEFAULT %s", startPose);
         }
         bot.follower.setPose(startPose);
@@ -54,22 +51,17 @@ public class Drive extends CommandOpMode {
 
         bot.run();
 
-        // Keep the stored pose current so restarting teleop mid-match resumes from here
         PoseStorage.save(bot.follower.pose());
 
         double fwd;
         double lat;
         double rot;
 
-        if (!Robot.isRedAlliance) {
-            fwd = gamepad1.left_stick_y;
-            lat = gamepad1.left_stick_x;
-            rot = -gamepad1.right_stick_x;
-        } else {
-            fwd = -gamepad1.left_stick_y;
-            lat = -gamepad1.left_stick_x;
-            rot = -gamepad1.right_stick_x;
-        }
+
+        fwd = -gamepad1.left_stick_y;
+        lat = -gamepad1.left_stick_x;
+        rot = -gamepad1.right_stick_x;
+
 
         if (!Robot.isAutoAligned){
             DrivePowers powers = ManualDrive.fieldCentric(

@@ -7,7 +7,5 @@ public class RobotConstants {
     public static final double FIELD_SIZE = 141.5;
     public static final Pose RED_GOAL_RIGHT = new Pose(58.2, 52); //59.25     57.5
     public static final Pose RED_GOAL_LEFT = new Pose(58.2 , FIELD_SIZE-52);
-    public static final Pose BLUE_GOAL_RIGHT = new Pose(FIELD_SIZE - RED_GOAL_RIGHT.x(), FIELD_SIZE - RED_GOAL_RIGHT.y());
-    public static final Pose BLUE_GOAL_LEFT = new Pose(FIELD_SIZE - RED_GOAL_RIGHT.x(), RED_GOAL_RIGHT.y());
 
 }

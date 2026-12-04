@@ -36,20 +36,14 @@ public class Turret extends SubsystemBase {
         turret2.setPosition(0.5);
         this.storage = storage;
     }
-    public void setTargetAngleRED(Pose robotPose, Velocity robotVelocity){
+    public void setTargetAngle(Pose robotPose, Velocity robotVelocity){
         if (robotPose.y() > 72){
             setAngle(RobotConstants.RED_GOAL_LEFT, robotPose, robotVelocity);
         } else {
             setAngle(RobotConstants.RED_GOAL_RIGHT, robotPose, robotVelocity);
         }
     }
-    public void setTargetAngleBLUE(Pose robotPose, Velocity robotVelocity){
-        if (robotPose.y() < 72){
-            setAngle(RobotConstants.BLUE_GOAL_LEFT, robotPose, robotVelocity);
-        } else {
-            setAngle(RobotConstants.BLUE_GOAL_RIGHT, robotPose, robotVelocity);
-        }
-    }
+
 
     private void setAngle(Pose goal, Pose robotPose, Velocity robotVelocity){
         Pose virtualPose = SOTM.calculateVirtualRobot(robotPose, robotVelocity,storage.getTime(goal.distance(robotPose)));

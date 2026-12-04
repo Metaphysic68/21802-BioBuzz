@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
-import com.pedropathing.math.Velocity;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -20,7 +19,6 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Stopper;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.utils.LookUpTable;
-import org.firstinspires.ftc.teamcode.utils.PoseStorage;
 
 public class Robot extends com.seattlesolvers.solverslib.command.Robot {
     public static boolean isAutoAligned;
@@ -35,10 +33,7 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot {
     public Stopper stopper;
     public Turret turret;
 
-    public static boolean isRedAlliance;
     private final Timer loop = new Timer();
-
-
     public double loops = 0, lastLoop = 0, loopTime = 0;
     public LookUpTable storage;
 
@@ -48,7 +43,6 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot {
         this.telemetry = telemetry;
         DriverGamepad = driverGamepad;
         OperatorGamepad = operatorGamepad;
-        this.isRedAlliance = PoseStorage.isRedAlliance;
 
         initSubsystems();
         configureButtons();
@@ -111,11 +105,10 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot {
         leftBumper.whenActive(new InstantCommand(() -> flower.setPos(0.5)))
                 .whenInactive(new InstantCommand(() -> flower.setPos(0)));
 
-//40.49387
 
         GamepadButton dPadRight = new GamepadButton(DriverGamepad, GamepadKeys.Button.DPAD_RIGHT);
 
-        dPadRight.whenActive(new InstantCommand(() ->   follower.setPose( isRedAlliance ?new Pose(40.6893, 60.5253,0) : new Pose(141.5-40.6893, 141.5-60.5253,0)))  );
+        dPadRight.whenActive(new InstantCommand(() ->   follower.setPose(new Pose(40.6893, 60.5253,0))));
     }
 
     public double getLoopTimeHz() {
@@ -137,8 +130,8 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot {
                 loops = 0;
             }
 
-            turret.setTargetAngleRED(follower.pose(),follower.velocity());
-            shooter.setVelocityRED(follower.pose(), follower.velocity());
+            turret.setTargetAngle(follower.pose(),follower.velocity());
+            shooter.setVelocityLUT(follower.pose(), follower.velocity());
 
 
             telemetry.addData("Current Velocity - Shooter","%.2f",shooter.getCurrentVelocity());
@@ -148,7 +141,6 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot {
 
             telemetry.addData("Loop Time (ms)", "%.2f", loopTime);
             telemetry.addData("Loop Rate (Hz)", "%.1f", getLoopTimeHz());
-            telemetry.addData("Team", isRedAlliance ? "Red" : "Blue");
 
 
             telemetry.addData("Off Velocity - Shooter", "%.2f", Math.abs(shooter.getTargetVelocity() -shooter.getCurrentVelocity()));
@@ -158,8 +150,7 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot {
             telemetry.addData("Current - ShooterT", "%.2f", shooter.getCurrentTop());
             telemetry.addData("Current - ShooterB", "%.2f", shooter.getCurrentBottom());
 
-            telemetry.addData("Distance RED", shooter.getCurrentDistanceRedShooter(follower.pose()));
-            telemetry.addData("Distance BLUE", shooter.getCurrentDistanceBlueShooter(follower.pose()));
+            telemetry.addData("Distance To HIVE", shooter.getCurrentDistanceToHive(follower.pose()));
 
 
 
