@@ -26,8 +26,6 @@ public class Turret extends SubsystemBase {
     public static class TurretConstants {
         public static double servoRange = 320;
         public static double centerOffsetDegrees = 0;
-        public static double pivotOffsetX = -1.81;
-        public static double pivotOffsetY = 0.0;
     }
 
     public Turret(HardwareMap hardwareMap, LookUpTable storage) {
@@ -58,15 +56,16 @@ public class Turret extends SubsystemBase {
 
         Pose turretPose = getTurretPose(robotPose);
 
+
         double fieldRadians = Math.atan2(goal.y() - turretPose.y(), goal.x() - turretPose.x());
-        double angleDegrees = Math.toDegrees(fieldRadians - turretPose.heading());
+        double angleDegrees = Math.toDegrees(fieldRadians - robotPose.heading());
 
         while (angleDegrees > 180) angleDegrees -= 360;
         while (angleDegrees <= -180) angleDegrees += 360;
 
-        double TURRET_MIN_ANGLE_DEGREES = -110.0;
+        double TURRET_MIN_ANGLE_DEGREES = -135.0;
         // Can turn 135 deg right
-        double TURRET_MAX_ANGLE_DEGREES = 110.0;
+        double TURRET_MAX_ANGLE_DEGREES = 135.0;
         double MaxAngleDegrees = Math.max(TURRET_MIN_ANGLE_DEGREES,
                 Math.min(TURRET_MAX_ANGLE_DEGREES, angleDegrees));
 
@@ -80,15 +79,15 @@ public class Turret extends SubsystemBase {
 
     }
 
-    /** Field position of the turret pivot, from Pedro's pose rotated by heading. */
     private Pose getTurretPose(Pose robotPose) {
         double h = robotPose.heading();
         double cos = Math.cos(h);
         double sin = Math.sin(h);
-        double x = robotPose.x() + TurretConstants.pivotOffsetX * cos - TurretConstants.pivotOffsetY * sin;
-        double y = robotPose.y() + TurretConstants.pivotOffsetX * sin + TurretConstants.pivotOffsetY * cos;
+        double x = robotPose.x() + 5 * cos;
+        double y = robotPose.y() + 0 * sin;
         return new Pose(x, y, h);
     }
+
 
     public double getTargetAngle(){
         return targetAngle;

@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
+import com.seattlesolvers.solverslib.controller.PIDFController;
 
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.utils.LookUpTable;
@@ -27,11 +28,12 @@ public class Shooter extends SubsystemBase {
     public static double targetVelocity; //1280
     public static double targetPos;
     public static double kS = 0, kV = 0.00045677777, kP = 0.00385/*0.00325*/, bangThreshold = 100000/*60*/;
+    public static double kD = 0;
+    private double errorVal_p = 0, prevErrorVal = 0, errorVal_v = 0;
+    private double lastTimeStamp = 0, period = 0;
     private boolean bangBangActive = false;
-
     public double voltage = 12.0;
     private final VoltageSensor battery;
-
     public Shooter(HardwareMap hardwareMap, LookUpTable storage) {
 
         top = hardwareMap.get(DcMotorEx.class, "shooter");
@@ -62,7 +64,22 @@ public class Shooter extends SubsystemBase {
     @Override
     public void periodic(){
         voltage = battery.getVoltage();
-        double error = getTargetVelocity() - getCurrentVelocity();
+        prevErrorVal = errorVal_p;
+
+        double currentTimeStamp = (double) System.nanoTime() / 1E9;
+        if (lastTimeStamp == 0) lastTimeStamp = currentTimeStamp;
+        period = currentTimeStamp - lastTimeStamp;
+        lastTimeStamp = currentTimeStamp;
+
+        errorVal_p = getTargetVelocity() - getCurrentVelocity();
+
+        if (Math.abs(period) > 1E-6) {
+            errorVal_v = (errorVal_p - prevErrorVal) / period;
+        } else {
+            errorVal_v = 0;
+        }
+
+        double error = errorVal_p;
 
         if (error > bangThreshold) {
             bangBangActive = true;
@@ -70,7 +87,7 @@ public class Shooter extends SubsystemBase {
         }
         else{
             bangBangActive = false;
-            double powerCompensated = (kP * error + kV*getTargetVelocity() + kS) * (12.0/voltage);
+            double powerCompensated = (kP * errorVal_p + kD * errorVal_v + kV*getTargetVelocity() + kS) * (12.0/voltage);
             setPower(Math.max(0, Math.min(1,powerCompensated)));
         }
     }

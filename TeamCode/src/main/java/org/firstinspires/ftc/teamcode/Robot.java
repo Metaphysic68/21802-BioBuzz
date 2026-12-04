@@ -78,7 +78,7 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot {
 
         new Trigger(() -> DriverGamepad.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER) > 0.5)
                 .whenActive(new InstantCommand(() -> {
-                    intake.setPower(0.987);
+                    intake.setPower(1);
                     stopper.setPos(0);
 
                 }))
