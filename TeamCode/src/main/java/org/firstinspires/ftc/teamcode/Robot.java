@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.utils.Timer;
@@ -89,6 +91,7 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot {
                 .whenInactive(new InstantCommand(() -> {
                     intake.setPower(0);
                     stopper.setPos(0.2);
+
                 }));
 
 
@@ -102,7 +105,7 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot {
 
         GamepadButton leftBumper = new GamepadButton(DriverGamepad, GamepadKeys.Button.LEFT_BUMPER);
 
-        leftBumper.whenActive(new InstantCommand(() -> flower.setPos(0.5)))
+        leftBumper.whenActive(new InstantCommand(() -> flower.setPos(0.48)))
                 .whenInactive(new InstantCommand(() -> flower.setPos(0)));
 
 
@@ -115,6 +118,17 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot {
         return 1000 / loopTime;
     }
 
+    private void logPoseToAdvantageScope(Pose pedroPose) {
+        double half = 141.5 / 2.0;
+        double px = pedroPose.x() - half;
+        double py = pedroPose.y() - half;
+
+        TelemetryPacket packet = new TelemetryPacket();
+        packet.put("Pose x", py);
+        packet.put("Pose y", -px);
+        packet.put("Pose heading", pedroPose.heading() - Math.PI / 2);
+        FtcDashboard.getInstance().sendTelemetryPacket(packet);
+    }
 
     @Override
     public void run() {
@@ -129,6 +143,9 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot {
                 lastLoop = now;
                 loops = 0;
             }
+
+            logPoseToAdvantageScope(follower.pose());
+
 
             turret.setTargetAngle(follower.pose(),follower.velocity());
             shooter.setVelocityLUT(follower.pose(), follower.velocity());

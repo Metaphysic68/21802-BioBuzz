@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.paths.TwoTip;
 import org.firstinspires.ftc.teamcode.utils.PoseStorage;
 
-@Autonomous(name = "TwoTipREDAuto", group = "Autos", preselectTeleOp = "Drive")
+@Autonomous(name = "TwoTip", group = "Autos", preselectTeleOp = "Drive")
 public class TwoTipAuto extends LinearOpMode {
 
     @Override

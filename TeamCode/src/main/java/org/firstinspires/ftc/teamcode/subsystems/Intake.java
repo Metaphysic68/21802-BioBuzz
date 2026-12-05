@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.pedropathing.utils.Timer;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
@@ -19,6 +20,7 @@ public class Intake extends SubsystemBase {
     private final Timer timer;
     private final Servo light;
     private final Servo light2;
+    private boolean intaking;
 
 
     public Intake(HardwareMap hMap) {
@@ -28,6 +30,8 @@ public class Intake extends SubsystemBase {
         intake1.setDirection(DcMotorSimple.Direction.REVERSE);
         intake2 = new CachedMotor(hMap.get(DcMotorEx.class, "intake2"));
         intake2.setDirection(DcMotorSimple.Direction.FORWARD);
+
+        intake2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         laserInput = hMap.get(DigitalChannel.class, "laser");
         laserInput.setMode(DigitalChannel.Mode.INPUT);
@@ -44,7 +48,7 @@ public class Intake extends SubsystemBase {
         boolean detected = laserInput.getState();
 
         if (detected) {
-            if (timer.milliseconds() > 150) {
+            if (timer.milliseconds() > 70) {
                 light.setPosition(0.5);
                 light2.setPosition(0.5);
             } else {
@@ -58,6 +62,8 @@ public class Intake extends SubsystemBase {
             light2.setPosition(0.333);
 
         }
+
+
     }
 
 
