@@ -1,0 +1,48 @@
+
+
+configurations {
+    simloopDesktop {
+        transitive = false
+        canBeConsumed = false
+    }
+}
+
+dependencies {
+    simloopDesktop "com.github.Horizon-36596:simloop:${simloopVersion}:desktop@jar"
+    testImplementation files(configurations.simloopDesktop)
+}
+
+def biobuzzAsked = { String name ->
+    gradle.startParameter.taskRequests.any { request -> request.args.any { arg -> arg.contains(name) } }
+}
+def biobuzzLive = project.hasProperty('live') || biobuzzAsked('TeleOpSimTest') || biobuzzAsked('AutoSimTest') ||
+        biobuzzAsked('Live')
+def biobuzzControllerCheck = biobuzzAsked('checkControllersLive')
+
+android {
+    testOptions {
+        unitTests.all { Test test ->
+            test.systemProperty 'biobuzz.live', biobuzzLive ? 'true' : 'false'
+            test.systemProperty 'biobuzz.controllerCheck', biobuzzControllerCheck ? 'true' : 'false'
+            if (biobuzzLive) {
+                // The keyboard window needs a screen.
+                test.systemProperty 'java.awt.headless', 'false'
+                // -Pspeed=2 plays the session twice as fast; -PliveSeconds=300 makes driveLive last 5 minutes.
+                if (project.hasProperty('speed')) {
+                    test.systemProperty 'biobuzz.speed', project.property('speed')
+                }
+                if (project.hasProperty('liveSeconds')) {
+                    test.systemProperty 'biobuzz.liveSeconds', project.property('liveSeconds')
+                }
+                // -Pcontroller=keyboard drives driveLive from the keyboard window even with a gamepad plugged in.
+                if (project.hasProperty('controller')) {
+                    test.systemProperty 'biobuzz.controller', project.property('controller')
+                }
+                // Always run, even when nothing changed: you asked to watch it.
+                test.outputs.upToDateWhen { false }
+                // Show the session's messages (where to connect AdvantageScope, the result) in the terminal.
+                test.testLogging.showStandardStreams = true
+            }
+        }
+    }
+}

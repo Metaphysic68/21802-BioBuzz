@@ -78,7 +78,7 @@ public class Turret extends SubsystemBase {
         double cos = Math.cos(h);
         double sin = Math.sin(h);
         double x = robotPose.x() + 5 * cos;
-        double y = robotPose.y() + 0 * sin;
+        double y = robotPose.y() + 5 * sin;
         return new Pose(x, y, h);
     }
 

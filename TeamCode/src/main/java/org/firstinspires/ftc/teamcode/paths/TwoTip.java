@@ -35,23 +35,23 @@ public class TwoTip extends SequentialCommandGroup {
     private final Pose shoot2 = poseFactory.of(58.6541, 125, -89.1165);
     private final Pose shoot2Control1 = poseFactory.of(22.908, 131.1089, 0);
     private final Pose shoot2Control2 = poseFactory.of(58.9352, 106.7694, 0);
-    private final Pose flower1 = poseFactory.of(47.25, 126.2, 88.5305);
+    private final Pose flower1 = poseFactory.of(47.25, 125.5, 88.4921);
     private final Pose flower1Control1 = poseFactory.of(46.5461, 98.7601, 0);
-    private final Pose flower1BackStart = poseFactory.of(47.25, 126.2, 89.5404);
+    private final Pose flower1BackStart = poseFactory.of(47.25, 125.5, 89.5404);
     private final Pose flower1Back = poseFactory.of(47.25, 123, 89.5404);
     private final Pose flower1ReturnStart = poseFactory.of(47.25, 123, 89.5404);
-    private final Pose flower1Return = poseFactory.of(47.25, 126.2, 89.5404);
+    private final Pose flower1Return = poseFactory.of(47.25, 125.5, 89.5404);
     private final Pose shoot3 = poseFactory.of(57.8916, 125, -90.327);
     private final Pose shoot3Control1 = poseFactory.of(57.7105, 93.2737, 0);
-    private final Pose flower2 = poseFactory.of(26.05, 47.46, 171.9728);
+    private final Pose flower2 = poseFactory.of(26.05, 47.4, 172.3154);
     private final Pose flower2Control1 = poseFactory.of(21.6455, 117.3189, 0);
     private final Pose flower2Control2 = poseFactory.of(35.8972, 46.0713, 0);
-    private final Pose point11Start = poseFactory.of(26.05, 47.46, 180);
-    private final Pose point11 = poseFactory.of(14.5, 47.46, 180);
-    private final Pose flower2BackStart = poseFactory.of(14.5, 47.46, 179.6326);
-    private final Pose flower2Back = poseFactory.of(18, 47.46, 179.6326);
-    private final Pose flower2ReturnStart = poseFactory.of(18, 47.46, 179.6326);
-    private final Pose flower2Return = poseFactory.of(14.5, 47.46, 179.6326);
+    private final Pose point11Start = poseFactory.of(26.05, 47.4, 180);
+    private final Pose point11 = poseFactory.of(14, 47.4, 180);
+    private final Pose flower2BackStart = poseFactory.of(14, 47.4, 179.6326);
+    private final Pose flower2Back = poseFactory.of(17, 47.4, 179.6326);
+    private final Pose flower2ReturnStart = poseFactory.of(17, 47.4, 179.6326);
+    private final Pose flower2Return = poseFactory.of(14, 47.4, 179.6326);
     private final Pose shoot4 = poseFactory.of(59.3112, 125, -89.6355);
     private final Pose shoot4Control1 = poseFactory.of(19.6052, 100.1118, 0);
     private final Pose shoot4Control2 = poseFactory.of(59.4255, 107.03, 0);
@@ -117,7 +117,7 @@ public class TwoTip extends SequentialCommandGroup {
     public Path push() {
         return Paths.line(pushStart, push).linear(pushStart, push);
     }
-    public TwoTip(Follower f, Intake i, Stopper s, Flower fl) {
+     public TwoTip(Follower f, Intake i, Stopper s, Flower fl) {
         addCommands(
                 new FollowPathCommand(f,shoot1()),
                 new WaitCommand(1500),
@@ -144,7 +144,7 @@ public class TwoTip extends SequentialCommandGroup {
                                 new WaitCommand(1000),
                                 new FollowPathCommand(f,flower1Back()),
                                 new FollowPathCommand(f,flower1Return()),
-                                new WaitCommand(500)
+                                new WaitCommand(1000)
 
                         )
                         ),
@@ -159,12 +159,12 @@ public class TwoTip extends SequentialCommandGroup {
 
                         new SequentialCommandGroup(
                                 new FollowPathCommand(f,flower2()),
-                                new WaitCommand(200), //26.05,47.46     15, 47.46
+                                new WaitCommand(500), //26.05,47.46     15, 47.46
                                 new FollowPathCommand(f,path11()),
                                 new WaitCommand(1000), //26.05,47.46     15, 47.46
                                 new FollowPathCommand(f,flower2Back()),
                                 new FollowPathCommand(f,flower2Return()),
-                                new WaitCommand(500) //26.05,47.46     15, 47.46
+                                new WaitCommand(1000) //26.05,47.46     15, 47.46
 
                         )
 

@@ -20,7 +20,7 @@ public class CRTurret extends SubsystemBase {
     private final CRServo turret;
     private final CRServo turret2;
     private final DcMotorEx encoder;
-    private PIDFController pidfController;
+    private final PIDFController pidfController;
     private final LookUpTable storage;
     public double targetAngle;
     public int targetPositionTicks;

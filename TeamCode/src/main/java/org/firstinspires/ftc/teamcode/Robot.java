@@ -38,6 +38,7 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot {
     private final Timer loop = new Timer();
     public double loops = 0, lastLoop = 0, loopTime = 0;
     public LookUpTable storage;
+    private static boolean dashboardLoads = true;
 
 
     public Robot(HardwareMap hMap, Telemetry telemetry, GamepadEx driverGamepad, GamepadEx operatorGamepad) {
@@ -127,7 +128,17 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot {
         packet.put("Pose x", py);
         packet.put("Pose y", -px);
         packet.put("Pose heading", pedroPose.heading() - Math.PI / 2);
-        FtcDashboard.getInstance().sendTelemetryPacket(packet);
+
+        if (dashboardLoads) {
+            try {
+                FtcDashboard dashboard = FtcDashboard.getInstance();
+                if (dashboard != null) {
+                    dashboard.sendTelemetryPacket(packet);
+                }
+            } catch (LinkageError notOnTheRobot) {
+                dashboardLoads = false;
+            }
+        }
     }
 
     @Override

@@ -12,6 +12,7 @@ import com.seattlesolvers.solverslib.command.CommandOpMode;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.utils.PoseStorage;
 
@@ -25,7 +26,16 @@ public class Drive extends CommandOpMode {
     public void initialize() {
         CommandScheduler.getInstance().reset();
 
-        MultipleTelemetry telem = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
+
+        Telemetry telem = telemetry;
+        try {
+            FtcDashboard dashboard = FtcDashboard.getInstance();
+            if (dashboard != null) {
+                telem = new MultipleTelemetry(telemetry, dashboard.getTelemetry());
+            }
+        } catch (LinkageError notOnTheRobot) {
+            // keep plain telemetry
+        }
         GamepadEx driver = new GamepadEx(gamepad1);
         GamepadEx operator = new GamepadEx(gamepad2);
 
